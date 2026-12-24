@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Codeforces Dark Mode",
+  "version": "1.0.0",
+  "description": "Clean dark mode for Codeforces using pure CSS without altering any page text.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Codeforces Dark Mode",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codeforces.com/*",
+        "https://*.codeforces.com/*",
+        "http://codeforces.com/*",
+        "http://*.codeforces.com/*"
+      ],
+      "css": [
+        "dark.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
